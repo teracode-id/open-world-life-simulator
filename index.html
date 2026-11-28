@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Little City Life</title>
+  <link rel="stylesheet" href="./styles.css">
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js"
+      }
+    }
+  </script>
+</head>
+<body>
+  <main id="game">
+    <div id="view"></div>
+
+    <header id="hud" class="hidden">
+      <div class="brand">LITTLE CITY <span>LIFE</span></div>
+      <div class="status">
+        <div class="status-card"><span>♥</span><strong id="health">100</strong><small>HEALTH</small></div>
+        <div class="status-card"><span>◆</span><strong id="money">$120</strong><small>MONEY</small></div>
+        <div class="status-card"><span>◷</span><strong id="clock">08:00</strong><small>LOCAL TIME</small></div>
+      </div>
+      <div class="needs">
+        <div><label>HUNGER</label><div class="bar"><i id="hungerBar"></i></div></div>
+        <div><label>ENERGY</label><div class="bar"><i id="energyBar"></i></div></div>
+      </div>
+      <div id="inventory"></div>
+      <div id="crosshair">+</div>
+      <div id="prompt"></div>
+      <canvas id="minimap" width="160" height="160"></canvas>
+      <button id="pauseButton" class="hud-button" title="Pause (Esc)">Ⅱ</button>
+    </header>
+
+    <section id="mainMenu" class="screen">
+      <div class="menu-card">
+        <p class="eyebrow">YOUR LITTLE CORNER OF THE WORLD</p>
+        <h1>Little City<br><span>Life</span></h1>
+        <p class="intro">Take a walk, grab a snack, make yourself at home.</p>
+        <button id="startButton" class="primary">Start playing</button>
+        <button id="loadButton" class="secondary">Load saved game</button>
+        <button id="settingsButton" class="text-button">Settings</button>
+        <p class="controls-note">WASD move · Mouse look · E interact · 1 eat · Esc pause</p>
+      </div>
+    </section>
+
+    <section id="pauseMenu" class="screen hidden">
+      <div class="menu-card compact">
+        <p class="eyebrow">TAKE YOUR TIME</p>
+        <h2>Paused</h2>
+        <button id="resumeButton" class="primary">Resume</button>
+        <button id="saveButton" class="secondary">Save game</button>
+        <button id="pauseSettingsButton" class="text-button">Settings</button>
+        <button id="quitButton" class="text-button">Main menu</button>
+      </div>
+    </section>
+
+    <section id="settingsMenu" class="screen hidden">
+      <div class="menu-card compact">
+        <p class="eyebrow">MAKE IT YOURS</p>
+        <h2>Settings</h2>
+        <label class="setting-row">Mouse sensitivity
+          <input id="sensitivity" type="range" min="0.5" max="2.5" step="0.1" value="1">
+        </label>
+        <label class="setting-row">Render quality
+          <select id="quality">
+            <option value="1">Balanced</option>
+            <option value="1.5">High</option>
+            <option value="2">Ultra</option>
+          </select>
+        </label>
+        <button id="settingsBack" class="primary">Done</button>
+      </div>
+    </section>
+
+    <section id="shopMenu" class="screen hidden">
+      <div class="menu-card compact">
+        <p class="eyebrow">CORNER MARKET</p>
+        <h2>Need a snack?</h2>
+        <p class="shop-wallet">Wallet: <strong id="shopMoney">$120</strong></p>
+        <button class="buy-item" data-item="Sandwich" data-cost="12">Sandwich <span>$12 · restores 35 hunger</span></button>
+        <button class="buy-item" data-item="Coffee" data-cost="8">Coffee <span>$8 · restores 25 energy</span></button>
+        <button class="buy-item" data-item="Soda" data-cost="5">Soda <span>$5 · restores 18 hunger</span></button>
+        <button id="shopClose" class="text-button">Leave shop</button>
+      </div>
+    </section>
+
+    <div id="toast" aria-live="polite"></div>
+  </main>
+
+  <script type="module" src="./js/game.js"></script>
+</body>
+</html>
